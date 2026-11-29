@@ -47,9 +47,9 @@
 </head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="brand">NEXUS<span>PREDs</span></div><div class="subbrand">CENTRO PRIVADO DE CONTROL</div><h1>Bienvenido</h1><p class="muted">Inicia sesión para administrar tus cuentas y clientes.</p><div class="field"><label>Correo electrónico</label><input id="authEmail" type="email" autocomplete="username" placeholder="tu@correo.com"></div><div class="field"><label>Contraseña</label><input id="authPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"></div><button id="loginBtn" style="width:100%">Iniciar sesión</button><button id="signupBtn" class="secondary" style="width:100%;margin-top:9px">Crear mi usuario</button><p class="muted" style="font-size:11px;margin-top:16px">Primero configura las credenciales de Supabase en el archivo index.html. Consulta INSTRUCCIONES.md.</p></div></div>
-<div id="app" class="app"><aside class="sidebar"><div class="brand">NEXUS<span>PREDs</span></div><div class="subbrand">CONTROL CENTER · V1.0</div><button class="navbtn active" data-page="dashboard"><span class="ico">◫</span> Resumen</button><button class="navbtn" data-page="accounts"><span class="ico">▤</span> Cuentas y ventas</button><button class="navbtn" data-page="owned"><span class="ico">▣</span> Mis cuentas propias</button><button class="navbtn" data-page="expired"><span class="ico">▣</span> Cuentas vencidas</button><button class="navbtn" data-page="alerts"><span class="ico">◷</span> Vencimientos</button><button class="navbtn" data-page="movements"><span class="ico">↕</span> Entradas y salidas</button><button class="navbtn" data-page="payments"><span class="ico">💳</span> Información de pago</button><button class="navbtn" data-page="suppliers"><span class="ico">♙</span> Proveedores</button><div class="sidebottom"><div id="userEmail"></div><button class="secondary small" id="logoutBtn" style="margin-top:10px;width:100%">Cerrar sesión</button></div></aside>
+<div id="app" class="app"><aside class="sidebar"><div class="brand">NEXUS<span>PREDs</span></div><div class="subbrand">CONTROL CENTER · V1.0</div><button class="navbtn active" data-page="dashboard"><span class="ico">◫</span> Resumen</button><button class="navbtn" data-page="accounts"><span class="ico">▤</span> Cuentas y ventas</button><button class="navbtn" data-page="owned"><span class="ico">▣</span> Mis cuentas propias</button><button class="navbtn" data-page="expired"><span class="ico">▣</span> Cuentas vencidas</button><button class="navbtn" data-page="alerts"><span class="ico">◷</span> Vencimientos</button><button class="navbtn" data-page="movements"><span class="ico">↕</span> Entradas y salidas</button><button class="navbtn" data-page="payments"><span class="ico">💳</span> Información de pago</button><button class="navbtn" data-page="suppliers"><span class="ico">♙</span> Proveedores</button><button class="navbtn" id="catalogLink"><span class="ico">▣</span> Catálogo de precios</button><div class="sidebottom"><div id="userEmail"></div><button class="secondary small" id="logoutBtn" style="margin-top:10px;width:100%">Cerrar sesión</button></div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">NEXUSPREDs / ADMINISTRACIÓN</div><div class="heading" id="pageTitle">Resumen general</div><div class="muted" id="todayText"></div></div><button id="quickAdd">＋ Nueva cuenta</button></div>
-<section id="dashboard" class="section active"><div class="grid four" id="stats"></div><div class="grid two" style="margin-top:14px"><div class="panel"><div class="sectionhead"><h2>Alertas prioritarias</h2><button class="secondary small" data-goto="alerts">Ver todas</button></div><div id="dashAlerts"></div></div><div class="panel"><div class="sectionhead"><h2>Resumen financiero</h2><span class="muted">Registros activos</span></div><div id="finance"></div></div></div><div class="panel" style="margin-top:14px"><div class="sectionhead"><h2>Últimas cuentas registradas</h2><button class="secondary small" data-goto="accounts">Ver inventario</button></div><div id="recent"></div></div></section>
+<section id="dashboard" class="section active"><div class="grid four" id="stats"></div><div class="grid two" style="margin-top:14px"><div class="panel"><div class="sectionhead"><h2>Alertas prioritarias</h2><button class="secondary small" data-goto="alerts">Ver todas</button></div><div id="dashAlerts"></div></div><div class="panel"><div class="sectionhead"><h2>Resumen financiero</h2><span class="muted">Registros activos</span></div><div id="finance"></div><div style="margin-top:14px"><button id="cashCloseBtn" class="small">▣ Dar corte de caja</button><div class="muted" style="font-size:11px;margin-top:9px">Corte mensual programado: cada día 25. Recuerda realizarlo para iniciar el siguiente periodo.</div></div><div id="cashHistory" style="margin-top:14px"></div></div></div><div class="panel" style="margin-top:14px"><div class="sectionhead"><h2>Últimas cuentas registradas</h2><button class="secondary small" data-goto="accounts">Ver inventario</button></div><div id="recent"></div></div></section>
 <section id="accounts" class="section"><div class="sectionhead"><h2>Inventario de cuentas y suscripciones</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="addAccount">＋ Registrar cuenta</button><button id="addCombo" class="secondary">✦ Crear combo</button></div></div><div class="toolbar"><input id="searchAccounts" placeholder="Buscar servicio, cliente, correo..."><select id="filterService"><option value="">Todos los servicios</option></select><select id="filterStatus"><option value="">Todos los estados</option><option>Activo</option><option>Por vencer</option><option>Vencido</option><option>Cancelado</option></select><select id="sortAccounts" aria-label="Ordenar cuentas"><option value="recent">Más recientemente agregadas</option><option value="oldest">Más antiguas agregadas</option><option value="expiryAsc">Caducidad: más próxima</option><option value="expiryDesc">Caducidad: más lejana</option></select></div><div class="tablewrap"><table><thead><tr><th>Servicio / modalidad</th><th>Cliente</th><th>Vendedor</th><th>Propiedad</th><th>Inicio</th><th>Vencimiento</th><th>Venta</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="accountRows"></tbody></table></div></section>
 <section id="owned" class="section">
  <div class="sectionhead"><div><h2>Inventario de mis cuentas propias</h2><div class="muted" style="font-size:12px;margin-top:5px">Administra tus cuentas maestras y controla los perfiles disponibles.</div></div><button id="addOwnedAccount">＋ Agregar cuenta propia</button></div>
@@ -91,7 +91,7 @@
 <div class="modalhead"><div class="account-title-wrap"><div class="account-title-icon">▣</div><div><h2 id="accountModalTitle">Registrar Nueva Cuenta de Streaming</h2><div class="modal-subtitle">Completa los datos de la cuenta, propietario, cliente y vencimiento</div></div></div><button class="close-modal" data-close="accountModal" aria-label="Cerrar">✕</button></div>
 <form id="accountForm" novalidate><input type="hidden" id="a_id"><input type="hidden" id="a_duration" value="1"><input type="hidden" id="a_status" value="Activo"><input type="hidden" id="a_warranty" value="">
 <div class="form-section"><h3>◈ 1. PLATAFORMA, TIPO Y PROPIEDAD</h3><div class="formgrid three-cols">
-<div class="field"><label>Plataforma *</label><select id="a_service" required><option value="">Seleccionar plataforma</option><option>Netflix</option><option>Disney+</option><option>Spotify</option><option>YouTube Premium</option><option>YouTube Music</option><option>Apple TV+</option><option>Apple Music</option><option>Paramount+</option><option>Prime Video</option><option>HBO Max</option><option>Crunchyroll</option><option>ViX Premium</option><option>Canva</option><option>Gemini</option><option>Otro</option></select></div>
+<div class="field"><label>Plataforma *</label><select id="a_service" required><option value="">Seleccionar plataforma</option><option>Netflix</option><option>Disney+</option><option>Spotify</option><option>YouTube Premium</option><option>YouTube Music</option><option>Apple TV+</option><option>Apple Music</option><option>Paramount+</option><option>Prime Video</option><option>HBO Max</option><option>Crunchyroll</option><option>ViX Premium</option><option>Canva</option><option>Gemini</option><option>ChatGPT</option><option>Otro</option></select></div>
 <div class="field"><label>Modalidad *</label><select id="a_mode"><option value="Perfil">👤 Perfil / Pantalla Individual</option><option value="Cuenta completa">📦 Cuenta Completa</option></select></div>
 <div class="field"><label>¿A quién pertenece? *</label><select id="a_owner"><option value="Propia">🏡 Mía (Cuenta Propia)</option><option value="Proveedor">📦 Proveedor</option></select></div>
 <div class="field wide" id="supplierField" style="display:none"><label>Nombre o contacto del proveedor *</label><input id="a_supplier" placeholder="Nombre, teléfono o contacto"></div>
@@ -120,7 +120,7 @@
 </form></div></div>
 
 <div class="modal" id="ownedAccountModal"><div class="modalbox" style="max-width:680px"><div class="modalhead"><div><h2 id="ownedModalTitle">Agregar cuenta propia</h2><div class="muted" style="font-size:11px">Registra los datos de tu cuenta maestra y sus espacios.</div></div><button class="secondary small" data-close="ownedAccountModal">Cerrar ✕</button></div><form id="ownedAccountForm"><input type="hidden" id="o_id"><div class="formgrid">
-<div class="field"><label>Plataforma *</label><select id="o_service" required><option value="">Seleccionar</option><option>Netflix</option><option>Disney+</option><option>Spotify</option><option>YouTube Premium</option><option>YouTube Music</option><option>Apple TV+</option><option>Apple Music</option><option>Paramount+</option><option>Prime Video</option><option>HBO Max</option><option>Crunchyroll</option><option>ViX Premium</option><option>Canva</option><option>Gemini</option><option>Otro</option></select></div>
+<div class="field"><label>Plataforma *</label><select id="o_service" required><option value="">Seleccionar</option><option>Netflix</option><option>Disney+</option><option>Spotify</option><option>YouTube Premium</option><option>YouTube Music</option><option>Apple TV+</option><option>Apple Music</option><option>Paramount+</option><option>Prime Video</option><option>HBO Max</option><option>Crunchyroll</option><option>ViX Premium</option><option>Canva</option><option>Gemini</option><option>ChatGPT</option><option>Otro</option></select></div>
 <div class="field"><label>Tipo de producto *</label><select id="o_type" required><option value="Perfiles">Perfiles</option><option value="Usuarios">Usuarios</option><option value="Cuenta completa">Cuenta completa</option></select></div>
 <div class="field"><label>Correo / usuario *</label><input id="o_email" required></div><div class="field"><label>Contraseña *</label><input id="o_password" required></div>
 <div class="field"><label>Cantidad máxima de usuarios / perfiles *</label><input id="o_capacity" type="number" min="1" max="100" value="5" required></div>
@@ -151,7 +151,7 @@
 </div></div>
 <div class="modal" id="comboViewModal"><div class="modalbox" style="width:min(760px,100%)">
  <div class="modalhead"><div><h2 id="comboViewTitle">Detalle del combo</h2><div id="comboViewSub" class="muted" style="font-size:11px"></div></div><button class="secondary small" data-close="comboViewModal">Cerrar ✕</button></div>
- <div id="comboViewBody"></div><div class="actions"><button class="secondary" id="comboViewSend">Enviar por WhatsApp</button><button class="danger" id="comboViewDelete">Eliminar combo</button></div>
+ <div id="comboViewBody"></div><div class="actions"><button class="secondary" id="comboViewSend">Enviar por WhatsApp</button><button class="secondary" id="comboViewEdit">Editar combo</button><button class="danger" id="comboViewDelete">Eliminar combo</button></div>
 </div></div>
 <div id="toast" class="toast"></div>
 <script>
@@ -289,8 +289,8 @@ function fillServiceFilter(){let old=$('filterService').value,vals=[...new Set(a
 $('searchAccounts').oninput=renderAccounts;$('filterService').onchange=renderAccounts;$('filterStatus').onchange=renderAccounts;$('sortAccounts').onchange=renderAccounts;
 
 // ===== MÓDULO DE COMBOS =====
-const comboServices=['Netflix','Disney+','Spotify','YouTube Premium','YouTube Music','Apple TV+','Apple Music','Paramount+','Prime Video','HBO Max','Crunchyroll','ViX Premium','Canva','Gemini','Otro'];
-let comboAppCounter=0,activeComboView=null;
+const comboServices=['Netflix','Disney+','Spotify','YouTube Premium','YouTube Music','Apple TV+','Apple Music','Paramount+','Prime Video','HBO Max','Crunchyroll','ViX Premium','Canva','Gemini','ChatGPT','Otro'];
+let comboAppCounter=0,activeComboView=null,editingComboId=null;
 function comboServiceOptions(){return '<option value="">Selecciona plataforma</option>'+comboServices.map(x=>`<option>${esc(x)}</option>`).join('')}
 function addComboAppRow(){
  const n=++comboAppCounter,box=document.createElement('div');box.className='combo-app-card';box.dataset.comboApp='1';
@@ -334,7 +334,7 @@ function renderComboRows(){
  }).map(({c,apps})=>{
   const first=apps[0],live=apps.filter(a=>statusOf(a)!=='Vencido').length;
   const serviceList=apps.map(a=>a.service).join(' · ');
-  return `<tr style="background:#111d31"><td><b>✦ ${esc(c.combo_name)}</b><div class="muted">${esc(serviceList)}</div></td><td>${esc(c.customer)}<div class="muted">${esc(c.phone)}</div></td><td><span class="seller-badge ${c.seller==='Kuincy'?'kuincy':c.seller==='Yael'?'yael':'unassigned'}">${esc(c.seller||'SIN ASIGNAR')}</span></td><td>Combo</td><td>${esc(c.start_date||'')}</td><td>${apps.length} aplicaciones</td><td><b>${money(c.total_price)}</b></td><td><span class="pill ${live===apps.length?'ok':'warn'}">${live}/${apps.length} activas</span></td><td><button class="secondary small" onclick="viewCombo('${c.id}')">Ver combo</button> <button class="small" onclick="sendComboDelivery('${c.id}')">WhatsApp</button> <button class="danger small" onclick="deleteCombo('${c.id}')">×</button></td></tr>`;
+  return `<tr style="background:#111d31"><td><b>✦ ${esc(c.combo_name)}</b><div class="muted">${esc(serviceList)}</div></td><td>${esc(c.customer)}<div class="muted">${esc(c.phone)}</div></td><td><span class="seller-badge ${c.seller==='Kuincy'?'kuincy':c.seller==='Yael'?'yael':'unassigned'}">${esc(c.seller||'SIN ASIGNAR')}</span></td><td>Combo</td><td>${esc(c.start_date||'')}</td><td>${apps.length} aplicaciones</td><td><b>${money(c.total_price)}</b></td><td><span class="pill ${live===apps.length?'ok':'warn'}">${live}/${apps.length} activas</span></td><td><button class="secondary small" onclick="viewCombo('${c.id}')">Ver combo</button> <button class="small" onclick="editCombo('${c.id}')">Editar</button> <button class="small" onclick="renewCombo('${c.id}')">Renovar todo</button> <button class="small" onclick="sendComboDelivery('${c.id}')">WhatsApp</button> <button class="danger small" onclick="deleteCombo('${c.id}')">×</button></td></tr>`;
  }).join('');
  if(rows)$('accountRows').insertAdjacentHTML('afterbegin',rows);
 }
@@ -351,8 +351,8 @@ function comboDeliveryMessage(c){
 function viewCombo(id){
  const c=combos.find(x=>x.id===id);if(!c)return;activeComboView=id;const apps=comboChildren(id);
  $('comboViewTitle').textContent=c.combo_name;$('comboViewSub').textContent=`${c.customer} · ${c.phone} · ${c.seller} · ${money(c.total_price)}`;
- $('comboViewBody').innerHTML=apps.map((a,i)=>`<div class="panel" style="margin:10px 0"><b>${i+1}. ${esc(a.service)} · ${esc(a.mode)}</b><div class="muted" style="margin:6px 0">Vence: ${formatDateMX(a.expiry_date)} · ${esc(statusOf(a))}</div><div>Correo: <b>${esc(a.login_email||'—')}</b></div><div>Contraseña: <b>${esc(a.login_password||'—')}</b></div>${a.profile?`<div>Perfil: ${esc(a.profile)}</div>`:''}${a.profile_pin?`<div>PIN: ${esc(a.profile_pin)}</div>`:''}<div class="muted">Propiedad: ${esc(a.owner_type)}${a.supplier?' · '+esc(a.supplier):''}</div></div>`).join('')||'<div class="empty">No se encontraron aplicaciones.</div>';
- $('comboViewSend').onclick=()=>sendComboDelivery(id);$('comboViewDelete').onclick=()=>deleteCombo(id);openModal('comboViewModal');
+ $('comboViewBody').innerHTML=apps.map((a,i)=>`<div class="panel" style="margin:10px 0"><b>${i+1}. ${esc(a.service)} · ${esc(a.mode)}</b><div class="muted" style="margin:6px 0">Vence: ${formatDateMX(a.expiry_date)} · ${esc(statusOf(a))}</div><div>Correo: <b>${esc(a.login_email||'—')}</b></div><div>Contraseña: <b>${esc(a.login_password||'—')}</b></div>${a.profile?`<div>Perfil: ${esc(a.profile)}</div>`:''}${a.profile_pin?`<div>PIN: ${esc(a.profile_pin)}</div>`:''}<div style="margin-top:8px"><button class="small" onclick="renewComboApp('${a.id}')">Renovar esta aplicación</button> <button class="secondary small" onclick="editAccount('${a.id}')">Editar aplicación</button></div><div class="muted">Propiedad: ${esc(a.owner_type)}${a.supplier?' · '+esc(a.supplier):''}</div></div>`).join('')||'<div class="empty">No se encontraron aplicaciones.</div>';
+ $('comboViewSend').onclick=()=>sendComboDelivery(id);$('comboViewDelete').onclick=()=>deleteCombo(id);$('comboViewEdit').onclick=()=>{closeModal('comboViewModal');editCombo(id)};openModal('comboViewModal');
 }
 window.viewCombo=viewCombo;
 window.sendComboDelivery=id=>{const c=combos.find(x=>x.id===id);if(c)wa(c.phone,comboDeliveryMessage(c))};
@@ -400,15 +400,16 @@ $('comboForm').onsubmit=async e=>{
   childRows.push({service,mode,profile,profile_pin:get('pin')||null,duration_months:null,owner_type:owner,owned_account_id:own?.id||null,supplier:owner==='Proveedor'?supplier:(own?.supplier||null),status:'Activo',customer,seller,phone:$('c_country').value+phone,login_email:email,login_password:password,start_date:appStart,expiry_date:expiry,cost_price:Number(get('cost')||0),sale_price:0,warranty:'',notes:`Incluido en ${comboName}`});
  }
  const parent={combo_name:comboName,customer,phone:$('c_country').value+phone,seller,total_price:total,start_date:start,notes:$('c_notes').value.trim()};
- const created=await sb.from('np_combos').insert(parent).select('*').single();
- if(created.error){toast('No se pudo crear el combo: '+created.error.message);return}
+ let created;if(editingComboId){created=await sb.from('np_combos').update(parent).eq('id',editingComboId).select('*').single()}else{created=await sb.from('np_combos').insert(parent).select('*').single()}
+ if(created.error){toast('No se pudo guardar el combo: '+created.error.message);return}
  const comboId=created.data.id;
+ if(editingComboId){const removed=await sb.from('np_accounts').delete().eq('combo_id',comboId);if(removed.error){toast('No se pudieron actualizar las aplicaciones: '+removed.error.message);return}}
  const rows=childRows.map(a=>({...a,combo_id:comboId}));
  const saved=await sb.from('np_accounts').insert(rows);
- if(saved.error){await sb.from('np_combos').delete().eq('id',comboId);toast('No se guardaron las aplicaciones: '+saved.error.message);return}
- const movement=await sb.from('np_movements').insert({movement_type:'Entrada',concept:'Venta de combo · '+comboName,amount:total,movement_date:start,account_id:null,combo_id:comboId,note:'Ingreso único generado al registrar el combo'});
- if(movement.error){await sb.from('np_accounts').delete().eq('combo_id',comboId);await sb.from('np_combos').delete().eq('id',comboId);toast('No se registró el ingreso; se revirtió el combo: '+movement.error.message);return}
- closeModal('comboModal');toast('Combo registrado correctamente.');await loadAll();
+ if(saved.error){if(!editingComboId)await sb.from('np_combos').delete().eq('id',comboId);toast('No se guardaron las aplicaciones: '+saved.error.message);return}
+ let movement;if(editingComboId){movement=await sb.from('np_movements').update({concept:'Venta de combo · '+comboName,amount:total,movement_date:start}).eq('combo_id',comboId)}else{movement=await sb.from('np_movements').insert({movement_type:'Entrada',concept:'Venta de combo · '+comboName,amount:total,movement_date:start,account_id:null,combo_id:comboId,note:'Ingreso único generado al registrar el combo'})}
+ if(movement.error){toast('No se pudo actualizar el ingreso: '+movement.error.message);return}
+ editingComboId=null;$('comboModal').querySelector('.modalhead h2').textContent='Crear combo de servicios';closeModal('comboModal');toast('Combo guardado correctamente.');await loadAll();
 };
 const renderMovementsBase=renderMovements;
 renderMovements=function(){
@@ -513,6 +514,75 @@ $('payDownload').addEventListener('click',paymentDownload);$('payShare').addEven
 $('payLogo').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file){paymentLogo=null;paymentDraw();return}if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2*1024*1024){toast('Usa PNG, JPG o WEBP de hasta 2 MB.');e.target.value='';return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{if(paymentLogoUrl)URL.revokeObjectURL(paymentLogoUrl);paymentLogoUrl=url;paymentLogo=img;paymentDraw()};img.onerror=()=>{URL.revokeObjectURL(url);toast('No se pudo abrir el logo.')};img.src=url});
 const originalPaymentRenderAll=renderAll;renderAll=function(){originalPaymentRenderAll();paymentClients()};
 paymentLoadSeller();paymentClients();
+
+
+// ===== MEJORAS NEXUSPREDs =====
+const CATALOG_URL='https://catalogo-nexus-preds-knjhuwjaw-yaelyg943-3865s-projects.vercel.app/';
+$('catalogLink')?.addEventListener('click',()=>window.open(CATALOG_URL,'_blank','noopener'));
+function editCombo(id){
+ const c=combos.find(x=>x.id===id);if(!c)return;
+ editingComboId=id;resetComboForm();
+ $('c_name').value=c.combo_name||'';$('c_seller').value=c.seller||'';$('c_start').value=c.start_date||today();
+ $('c_customer').value=c.customer||'';$('c_total').value=c.total_price||0;$('c_notes').value=c.notes||'';
+ let ph=String(c.phone||'').replace(/\D/g,'');$('c_country').value='52';$('c_phone').value=ph.length>10?ph.slice(-10):ph;
+ $('comboApps').innerHTML='';comboAppCounter=0;
+ comboChildren(id).forEach(a=>{
+  addComboAppRow();const card=$('comboApps').lastElementChild;
+  const set=(k,v)=>{const el=card.querySelector(`[data-f="${k}"]`);if(el)el.value=v??''};
+  set('service',a.service);set('mode',a.mode);set('owner',a.owner_type);card.querySelector('[data-f="owner"]').dispatchEvent(new Event('change'));
+  set('supplier',a.supplier);set('email',a.login_email);set('password',a.login_password);set('profile',a.profile);set('pin',a.profile_pin);set('start',a.start_date);set('expiry',a.expiry_date);set('cost',a.cost_price);if(a.owned_account_id)set('owned',a.owned_account_id);
+ });
+ $('comboModal').querySelector('.modalhead h2').textContent='Editar combo';openModal('comboModal');
+}
+function renewComboApp(id){
+ const a=accounts.find(x=>x.id===id);if(!a)return;
+ const months=Number(prompt('¿Cuántos meses deseas renovar? Escribe 1, 3, 6 o 12.','1'));
+ if(![1,3,6,12].includes(months)){toast('Renovación cancelada o duración no válida.');return}
+ const start=addDays(a.expiry_date>today()?a.expiry_date:today(),1),expiry=addMonths(start,months);
+ if(!confirm(`Renovar ${a.service} hasta ${formatDateMX(expiry)}. ¿Continuar?`))return;
+ (async()=>{const r=await sb.from('np_accounts').update({start_date:start,expiry_date:expiry,duration_months:months,status:'Activo'}).eq('id',id);if(r.error){toast('Error al renovar: '+r.error.message);return}toast('Aplicación renovada.');await loadAll()})();
+}
+function renewCombo(id){
+ const apps=comboChildren(id);if(!apps.length)return;
+ const months=Number(prompt('¿Cuántos meses deseas renovar TODAS las aplicaciones? Escribe 1, 3, 6 o 12.','1'));
+ if(![1,3,6,12].includes(months)){toast('Renovación cancelada o duración no válida.');return}
+ if(!confirm(`Se renovarán ${apps.length} aplicaciones del combo. ¿Deseas continuar?`))return;
+ (async()=>{for(const a of apps){const start=addDays(a.expiry_date>today()?a.expiry_date:today(),1),expiry=addMonths(start,months);const r=await sb.from('np_accounts').update({start_date:start,expiry_date:expiry,duration_months:months,status:'Activo'}).eq('id',a.id);if(r.error){toast('Se detuvo la renovación: '+r.error.message);await loadAll();return}}toast('Todas las aplicaciones del combo fueron renovadas.');await loadAll()})();
+}
+window.editCombo=editCombo;window.renewCombo=renewCombo;window.renewComboApp=renewComboApp;
+$('addCombo').addEventListener('click',()=>{editingComboId=null;$('comboModal').querySelector('.modalhead h2').textContent='Crear combo de servicios'});
+document.querySelectorAll('[data-close="comboModal"]').forEach(b=>b.addEventListener('click',()=>{editingComboId=null;$('comboModal').querySelector('.modalhead h2').textContent='Crear combo de servicios'}));
+
+const renderDashboardOriginal=renderDashboard;
+renderDashboard=function(){
+ renderDashboardOriginal();
+ const open=movements.filter(m=>!m.cash_closing_id),ins=open.filter(m=>m.movement_type==='Entrada').reduce((n,m)=>n+Number(m.amount||0),0),outs=open.filter(m=>m.movement_type==='Salida').reduce((n,m)=>n+Number(m.amount||0),0);
+ $('finance').innerHTML=`<div class="grid two"><div><div class="muted">Entradas del periodo</div><div class="heading">${money(ins)}</div></div><div><div class="muted">Salidas del periodo</div><div class="heading">${money(outs)}</div></div></div><div style="margin-top:12px"><div class="muted">Balance disponible</div><div class="heading" style="color:var(--green)">${money(ins-outs)}</div></div><p class="muted" style="font-size:11px">Se calcula con movimientos pendientes de corte. Los periodos anteriores permanecen en el historial.</p>`;
+ renderCashHistory();
+};
+window.cashClosings=[];
+function renderCashHistory(){
+ const el=$('cashHistory');if(!el)return;const list=window.cashClosings||[];
+ el.innerHTML='<b style="font-size:12px">Historial de cortes de caja</b>'+(list.length?list.slice(0,8).map(x=>`<div class="alertrow"><div><b>${esc(x.period_label||'Corte mensual')}</b><div class="muted">${formatDateMX(x.period_start)} al ${formatDateMX(x.period_end)} · ${new Date(x.closed_at).toLocaleDateString('es-MX')}</div></div><b>${money(x.balance)}</b></div>`).join(''):'<div class="muted" style="font-size:11px;margin-top:7px">Todavía no hay cortes guardados.</div>');
+}
+const loadAllBeforeCash=loadAll;
+loadAll=async function(){
+ await loadAllBeforeCash();if(!sb||!user)return;
+ const r=await sb.from('np_cash_closings').select('*').order('closed_at',{ascending:false});
+ if(r.error){toast('No se pudo cargar el historial de caja: '+r.error.message);window.cashClosings=[]}else window.cashClosings=r.data||[];
+ renderCashHistory();
+};
+$('cashCloseBtn')?.addEventListener('click',async()=>{
+ const open=movements.filter(m=>!m.cash_closing_id);if(!open.length){toast('No hay movimientos pendientes para cortar.');return}
+ const ins=open.filter(m=>m.movement_type==='Entrada').reduce((n,m)=>n+Number(m.amount||0),0),outs=open.filter(m=>m.movement_type==='Salida').reduce((n,m)=>n+Number(m.amount||0),0),balance=ins-outs;
+ if(!confirm(`CORTE DE CAJA\nEntradas: ${money(ins)}\nSalidas: ${money(outs)}\nBalance: ${money(balance)}\n\nSe archivarán ${open.length} movimientos. No se borrará el historial. ¿Confirmas?`))return;
+ const now=today(),start=now.slice(0,8)+'01';
+ const saved=await sb.from('np_cash_closings').insert({period_start:start,period_end:now,period_label:'Corte '+now.slice(0,7),income:ins,expense:outs,balance,movement_count:open.length}).select('id').single();
+ if(saved.error){toast('No se pudo guardar el corte: '+saved.error.message);return}
+ const updated=await sb.from('np_movements').update({cash_closing_id:saved.data.id}).in('id',open.map(m=>m.id));
+ if(updated.error){await sb.from('np_cash_closings').delete().eq('id',saved.data.id);toast('No se pudieron archivar los movimientos: '+updated.error.message);return}
+ toast('Corte guardado. El nuevo periodo comienza en cero.');await loadAll();
+});
 
 init();
 </script>
