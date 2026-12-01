@@ -547,14 +547,22 @@ const quoteProducts = [
 function quoteNormalize(v){return (v||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function quoteAppLabel(name){return name.replace('YOUTUBE PREMIUM','YouTube Premium').replace('DISNEY+','Disney+').replace('HBO MAX','HBO Max').replace('VIX','ViX').replace('CHATGPT PLUS','ChatGPT Plus').replace('SPOTIFY PREMIUM','Spotify Premium').replace('NETFLIX','Netflix').replace('PRIME VIDEO','Prime Video').replace('CANVA','Canva').replace('GEMINI','Gemini').replace('PARAMOUNT+','Paramount+').replace('DUOLINGO','Duolingo').replace('DEEZER','Deezer').replace('CRUNCHYROLL','Crunchyroll').replace('MINECRAFT','Minecraft').replace('MICROSOFT OFFICE 365','Microsoft Office 365').replace('APPLE TV','Apple TV').replace('AUTODESK','Autodesk').replace('WONDERSHARE','Wondershare').replace('UNIVERSAL+','Universal+').replace('MUBI','MUBI').replace('VIKI RAKUTEN','Viki Rakuten')}
 function quoteTypeLabel(type){
+ const t=String(type||'').trim();
+ const [base,...details]=t.split(/\s*·\s*/);
+ const names={'PERFIL':'Perfil','PRIVADA':'Cuenta completa','CUENTA COMPLETA':'Cuenta completa','CUENTA NUEVA':'Cuenta nueva','CUENTA PROPIA':'Cuenta propia','INVITACIÓN':'Invitación'};
+ const variants={'PREMIUM':'Premium','ESTÁNDAR':'Estándar','ESTÁNDAR SIN ANUNCIOS':'Estándar sin anuncios','CON 3 ESPN':'con 3 ESPN','CON 7 ESPN':'con 7 ESPN','INVITACIÓN':'por invitación'};
+ return [names[base]||base, ...details.map(d=>variants[d]||d)].join(' ');
+}
+function quoteDurationLabel(value){
+ return String(value||'').toLocaleLowerCase('es-MX').replace('permanente','acceso permanente');
+}
+function quotePlanEmoji(type){
  const t=quoteNormalize(type);
- if(t.includes('perfil')) return '👤 Perfil';
- if(t.includes('privada')) return '🔒 Cuenta privada';
- if(t.includes('cuenta nueva')) return '📩 Cuenta nueva';
- if(t.includes('cuenta propia')) return '🏡 Cuenta propia';
- if(t.includes('invitacion')) return '✉️ Invitación';
- if(t.includes('completa')) return '🔐 Cuenta completa';
- return '✨ '+type.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ if(t.includes('perfil'))return '👤';
+ if(t.includes('invitacion'))return '💌';
+ if(t.includes('cuenta propia'))return '🏡';
+ if(t.includes('cuenta nueva'))return '📩';
+ return '🔐';
 }
 function quoteRenderOptions(){
  const sel=$('quoteApp'); if(!sel)return;
@@ -569,18 +577,19 @@ function quoteBuildMessage(){
  const name=$('quoteApp')?.value||'', box=$('quoteMessage'),copy=$('copyQuoteBtn'),summary=$('quotePlanSummary'),status=$('quoteCopyStatus');
  if(!box)return;
  if(!name){box.value='';copy.disabled=true;summary.textContent='Selecciona una aplicación para generar su lista de precios.';status.textContent='El mensaje se copiará con sus emojis y formato.';return}
- const plans=quoteProducts.filter(p=>p.name===name),groups=new Map();
- plans.forEach(p=>{const label=quoteTypeLabel(p.type);if(!groups.has(label))groups.set(label,[]);groups.get(label).push(p)});
- const lines=[`✨ *${quoteAppLabel(name).toUpperCase()}*`,`📋 *Planes y precios disponibles:*`,''];
- for(const [label,items] of groups){
-  lines.push(label+':');
-  items.sort((a,b)=>a.price-b.price||a.val.localeCompare(b.val));
-  items.forEach(p=>lines.push(`🔹 ${p.val.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}: $${p.price} MXN`));
+ const plans=quoteProducts.filter(p=>p.name===name).sort((a,b)=>a.price-b.price||a.val.localeCompare(b.val));
+ const categories={video:'🍿',music:'🎧',ia:'🤖',diseno:'🎨',otros:'✨'};
+ const emoji=categories[plans[0]?.cat]||'✨';
+ const lines=[`${emoji} *${quoteAppLabel(name).toUpperCase()}* ${emoji}`,'━━━━━━━━━━━━━━━━━━','¡Hola! 👋 Te compartimos nuestros planes. Elige el que más te convenga.','','💸 *PLANES Y PRECIOS (MXN)*',''];
+ plans.forEach(p=>{
+  lines.push(`${quotePlanEmoji(p.type)} *$${p.price}* — ${quoteTypeLabel(p.type)}`);
+  lines.push(`   ⏳ ${quoteDurationLabel(p.val)}`);
   lines.push('');
- }
- lines.push('💬 *¿Te interesa alguno?* Escríbeme para ayudarte con tu pedido.');
- box.value=lines.join('\n').trim();copy.disabled=false;
- summary.textContent=`${plans.length} opción(es) de precio · ${groups.size} modalidad(es) · Precios en MXN`;
+ });
+ lines.push('━━━━━━━━━━━━━━━━━━','💬 *¿Cuál plan te gustaría contratar?*','Escríbenos y te ayudamos con tu pedido.','💙 *NexusPreds*');
+ box.value=lines.join('\n').trim();copy.disabled=!plans.length;
+ const modalities=new Set(plans.map(p=>p.type));
+ summary.textContent=`${plans.length} opción(es) de precio · ${modalities.size} modalidad(es) · Precios en MXN`;
  status.textContent='Listo para copiar y enviar.';
 }
 async function quoteCopyMessage(){
